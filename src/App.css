@@ -1,38 +1,98 @@
-.App {
-  text-align: center;
+:root {
+  /* Főszinek */
+
+  --color-primary: #00B4D8;
+  --color-primary-hover: #00AACC;
+  --color-secondary: #1183D0;
+  --color-accent: #00ccf59c;
+
+  --color-button-gradient: linear-gradient(15deg, rgba(0, 198, 237, 1) 0%, rgba(43, 191, 196, 1) 81%);
+  --color-button-gradient-shadow: 0 2px 6px rgba(0, 198, 237, 1);
+
+  /* Háttérszinek */
+
+  --color-background: #EAEAEB;
+  --color-background-secondary: #E0E0E0;
+  --color-surface: #FFFFFF;
+  --color-surface-secondary: #F5F5F5;
+
+  /* Borderek */
+  --color-border: oklch(55% 0.00594 197.657);
+  --color-border-light: oklch(70% 0.00594 197.657);
+
+  /* Betűszinek */
+
+  --color-text-light: oklch(90% 0.00289 197.608);
+  --color-text-dark: oklch(28% 0.00289 197.608);
+  --color-text-muted: oklch(38% 0.00289 197.608);
+  --color-text-muted-light: oklch(48% 0.00289 197.608);
+
+  /* Betűtipusok */
+  --sectionTitle-size: clamp(2rem, 6vw, 3.5rem);
+  --sectionTitleP-size: clamp(0.95rem, 3vw, 1.15rem);
+
+  --font-family-primary: 'DM Sans';
+  --font-family-button: 'MOntserrat';
+  --font-size-s: clamp(0.75rem, 2vw, 0.85rem);
+  --font-size-m: clamp(0.9rem, 2vw, 1rem);
+  --font-size-l: clamp(1rem, 2vw, 1.15rem);
+  --font-size-xl: clamp(1.1rem, 2vw, 1.3rem);
+
+  /* Betűk vastagsága */
+  --font-weight-s: 500;
+  --font-weight-m: 600;
+  --font-weight-l: 700;
+  --font-weight-xl: 800;
+
+
+  /* Elrendezés */
+  --section-padding: clamp(1rem, 6.5vw, 6.5rem);
+  --container-width: 1250px;
+
+  /* Navbar magasság */
+  --navbar-height: 80px;
+  --navbar-height-mobile: 60px;
+
+  /* Lekerekités */
+
+  --radius-s: 8px;
+  --radius-m: 14px;
+  --radius-l: 18px;
+  --radius-xl: 24px;
+
+  /* Árnyékok */
+
+  --shadow-s: 0 6px 8px rgb(15 23 42 / 0.06);
+  --shadow-m: 0 8px 12px rgba(15, 23, 42, 0.21);
+  --shadow-l: 0 10px 20px rgba(15, 23, 42, 0.383);
+
+  --success: green;
+  --warning: yellow;
+  --error: red;
+  --info: blue;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+
+  font-family: var(--font-family-primary);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.section-eyeBrow {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 0.6rem;
+
+  color: var(--color-primary);
 }
 
-.App-link {
-  color: #61dafb;
-}
+.section-eyeBrow::before {
+  content: "";
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+  height: 2px;
+  width: 30px;
+
+  background: var(--color-primary);
 }

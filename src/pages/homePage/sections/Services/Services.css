@@ -1,0 +1,142 @@
+.services {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background: var(--color-background);
+
+    padding: var(--section-padding);
+    gap: 2rem;
+
+}
+
+
+
+
+/* ---------------- Felső szöveg rész ---------------- */
+.services-topText {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.services-topText h2 {
+    font-size: var(--sectionTitle-size);
+    text-align: center;
+}
+
+.services-topText p {
+    font-size: var(--sectionTitleP-size);
+    text-align: center;
+}
+
+/* ---------------- Kártyák ---------------- */
+.services-wrapper {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, 1fr);
+
+    gap: 1rem;
+
+    max-width: var(--container-width);
+    width: 100%;
+
+}
+
+.services-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 1.5rem;
+
+    padding: 1.75rem;
+
+    box-shadow: var(--shadow-m);
+    border-radius: var(--radius-m);
+    background: var(--color-surface);
+
+    transition: box-shadow 0.3s ease;
+}
+
+.services-card:hover {
+    box-shadow: var(--shadow-l);
+}
+
+.services-card>svg {
+    width: 50px;
+    height: 50px;
+
+    padding: 0.4rem;
+    border-radius: var(--radius-m);
+
+    background: var(--color-surface-secondary);
+}
+
+.services-card-texts {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.25rem;
+}
+
+.services-card-texts h3 {
+    font-size: var(--font-size-xl);
+    color: var(--color-text-dark);
+
+    margin: 0;
+}
+
+.services-card-texts p {
+    max-width: 95%;
+    font-size: var(--font-size-s);
+    color: var(--color-text-dark-muted);
+
+    margin: 0;
+}
+
+.services-card-button {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    gap: 0.3rem;
+
+    text-decoration: none;
+    font-size: var(--font-size-m);
+    text-transform: uppercase;
+
+    color: var(--color-primary);
+    font-family: var(--font-family-button);
+
+    margin-top: auto;
+
+    transition: gap 0.3s ease-in-out;
+}
+
+.services-card-button:hover {
+    gap: 0.5rem;
+}
+
+
+/* --------------------------------------------------------- Mobilos verzió ------------------------------------------------- */
+@media (max-width: 760px) {
+    .services-wrapper {
+        display: grid;
+        grid-template-columns: 1fr;
+
+        gap: 1rem;
+
+        max-width: var(--container-width);
+        width: 100%;
+
+    }
+}
+
+
+/* --------------------------------------------------------- Tabletes verzió ------------------------------------------------- */
+@media (min-width: 761px) and (max-width: 1250px) {
+    .services-wrapper {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

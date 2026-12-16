@@ -1,0 +1,615 @@
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    height: var(--navbar-height);
+    width: 100%;
+
+    padding: 0 12%;
+
+    z-index: 1000;
+
+    color: var(--color-text-dark);
+
+    background: var(--color-surface-secondary);
+
+    border-bottom: 1px solid var(--color-border-light);
+
+    box-shadow: var(--shadow-m);
+
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+}
+
+/* Navbar Logo */
+.navbar-logo {
+    justify-self: start;
+}
+
+.navbar-logo a {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-logo img {
+    height: auto;
+    width: 175px;
+}
+
+
+/* Navbar Linkek */
+.navbar-links {
+    justify-self: center;
+    align-items: center;
+}
+
+.navbar-links-ul {
+    height: 100%;
+
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+
+    gap: 2rem;
+
+    list-style-type: none;
+}
+
+.navbar-links-li {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.navbar-links-li>a {
+    text-decoration: none;
+
+    font-family: var(--font-family-primary);
+
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    font-size: var(--font-size-l);
+}
+
+
+
+
+/* ---- Dropdown menük ---- */
+.navbar-dropDown-ul {
+    position: absolute;
+
+    /* A navbar alsó széle alatt lebeg, kis térközzel */
+    top: calc(100% + 0.5rem);
+    left: 50%;
+    transform: translateX(-50%) translateY(-8px);
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+
+    margin: 0;
+    padding: 0.25rem;
+
+    width: max-content;
+    min-width: 260px;
+
+    list-style: none;
+
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-l);
+
+    /* Alapból rejtett */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        visibility 0s linear 0.2s;
+}
+
+/* Láthatatlan "híd" a link és a panel között, hogy az egér útközben ne veszítse el a hovert */
+.navbar-dropDown-ul::before {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+
+    height: 0.75rem;
+}
+
+/* Megnyitás: egérrel (hover) vagy billentyűzettel (Tab) */
+.navbar-links-li:hover .navbar-dropDown-ul,
+.navbar-links-li:focus-within .navbar-dropDown-ul {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateX(-50%) translateY(0);
+
+    transition-delay: 0s;
+}
+
+.navbar-dropDown-li {
+    display: block;
+
+    width: 100%;
+}
+
+.navbar-dropDown-li>a {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 1rem;
+
+    padding: 0.5rem 0.9rem 0.5rem 0.5rem;
+    border-radius: var(--radius-m);
+
+    text-decoration: none;
+    color: var(--color-text-dark);
+
+    font-family: var(--font-family-primary);
+    font-size: 1.05rem;
+    font-weight: var(--font-weight-m);
+    text-align: left;
+
+    transition: background 0.15s ease;
+}
+
+.navbar-dropDown-icon {
+    flex-shrink: 0;
+
+    background: var(--color-background);
+
+    padding: 0.6rem;
+    border-radius: 50%;
+
+    width: max-content;
+    height: max-content;
+
+    transition: background 0.15s ease;
+}
+
+.navbar-dropDown-li>a:hover,
+.navbar-dropDown-li>a:focus-visible {
+    background: var(--color-surface-secondary);
+}
+
+.navbar-dropDown-li>a:hover .navbar-dropDown-icon,
+.navbar-dropDown-li>a:focus-visible .navbar-dropDown-icon {
+    background: var(--color-accent);
+}
+
+
+/* Lefelé mutató nyíl a menüpont mellett */
+.navbar-dropDown-downArrow {
+    transition: transform 0.25s ease;
+}
+
+.navbar-links-li:hover .navbar-dropDown-downArrow,
+.navbar-links-li:focus-within .navbar-dropDown-downArrow {
+    transform: rotate(180deg);
+}
+
+
+/* Navbar CTA */
+.navbar-cta {
+    display: flex;
+    align-items: center;
+
+    justify-self: end;
+}
+
+.navbar-cta a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 12px 20px;
+    background: var(--color-primary);
+    border-radius: var(--radius-m);
+
+    font-size: var(--font-size-l);
+    font-weight: 600;
+
+    box-shadow: var(--shadow-m);
+
+    text-decoration: none;
+    color: var(--color-text-light);
+    font-family: var(--font-family-button);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
+}
+
+.navbar-cta a:hover {
+    transform: translateY(-2px);
+    background: var(--color-primary-hover);
+}
+
+
+/* Mobilos menü eltüntetése */
+.navbar-mobileMenu,
+.navbar-mobileLinks,
+.navbar-backdrop {
+    display: none;
+}
+
+
+
+/* ---------------------- Mobilos navbar ------------------- */
+@media (max-width: 768px) {
+
+    /* Desktopos menü eltüntetése */
+    .navbar-logo,
+    .navbar-links,
+    .navbar-cta {
+        display: none;
+    }
+
+    .navbar {
+        height: var(--navbar-height-mobile);
+        padding: 0 5%;
+
+        grid-template-columns: 1fr;
+    }
+
+
+    /* ---- Felső sáv: logó + hamburger gomb ---- */
+    .navbar-mobileMenu {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        width: 100%;
+    }
+
+    .navbar-mobileMenu-logo {
+        display: flex;
+        align-items: center;
+    }
+
+    .navbar-mobileMenu-logo img {
+        height: auto;
+        width: 125px;
+    }
+
+    /* Spanos gomb */
+    .navbar-mobileMenu-button {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        gap: 5px;
+        padding: 0;
+
+        width: 42px;
+        height: 42px;
+
+        border: none;
+        border-radius: var(--radius-m);
+        background: transparent;
+
+        color: var(--color-text);
+
+        cursor: pointer;
+
+        transition: background 0.2s ease;
+    }
+
+    .navbar-mobileMenu-button span {
+        background: var(--color-text);
+
+        width: 26px;
+        height: 3px;
+        border-radius: var(--radius-max);
+
+        transition:
+            transform 0.4s ease,
+            opacity 0.25s ease,
+            width 0.3s ease;
+    }
+
+    .navbar-mobileMenu-button-open span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+        width: 30px;
+    }
+
+    .navbar-mobileMenu-button-open span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .navbar-mobileMenu-button-open span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+        width: 30px;
+    }
+
+
+    /* ---- Háttér elsötétítése ---- */
+    .navbar-backdrop {
+        display: block;
+
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+
+        z-index: 1;
+
+        background: rgba(0, 0, 0, 0.35);
+
+        opacity: 0;
+        visibility: hidden;
+
+        transition:
+            opacity 0.3s ease,
+            visibility 0s linear 0.3s;
+    }
+
+    .navbar-backdrop-open {
+        opacity: 1;
+        visibility: visible;
+
+        transition-delay: 0s;
+    }
+
+
+    /* ---- Lenyíló panel ---- */
+    .navbar-mobileLinks {
+        position: fixed;
+
+        top: 78px;
+        left: 12px;
+        right: 12px;
+
+        z-index: 2;
+
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+
+        padding: 0.25rem 1.25rem 1.25rem;
+
+        /* Ha nem fér ki a képernyőn, a panelen belül görgethető */
+        max-height: calc(100vh - 90px);
+        max-height: calc(100dvh - 90px);
+        overflow-y: auto;
+
+        border-radius: var(--radius-l);
+        border: 1px solid var(--color-border-light);
+
+        background: var(--color-surface);
+        box-shadow: var(--shadow-m);
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transform: translateY(-10px);
+
+        transition:
+            opacity 0.3s ease,
+            transform 0.3s ease,
+            visibility 0s linear 0.3s;
+    }
+
+    .navbar-mobileLinks-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+
+        transform: translateY(0);
+
+        transition-delay: 0s;
+    }
+
+    .navbar-mobileLinks-ul {
+        display: flex;
+        flex-direction: column;
+
+        margin: 0;
+        padding: 0;
+
+        list-style-type: none;
+    }
+
+    .navbar-mobileLinks-li {
+        border-bottom: 1px solid var(--color-border-light);
+    }
+
+    .navbar-mobileLinks-li:last-child {
+        border-bottom: none;
+    }
+
+
+    /* ---- Főmenüpontok (sima link és legördülő gomb) ---- */
+    .navbar-mobileLinks-button,
+    .navbar-mobileLinks-li>a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        width: 100%;
+        padding: 0.9rem 0.25rem;
+
+        background: none;
+        border: none;
+
+        text-decoration: none;
+        text-align: left;
+        color: var(--color-text);
+
+        font-family: var(--font-family-primary);
+        font-size: 1.2rem;
+        font-weight: var(--font-weight-medium);
+        letter-spacing: 0.3px;
+
+        cursor: pointer;
+    }
+
+    /* Nyilak: a stroke itt felülírja a JSX-ben megadott fekete színt */
+    .navbar-mobileLinks-button>svg,
+    .navbar-mobileLinks-li>a>svg {
+        flex-shrink: 0;
+
+        width: 22px;
+        height: 22px;
+
+        stroke: var(--color-text-muted);
+
+        transition: transform 0.3s ease;
+    }
+
+    .navbar-mobileLinks-li>a:hover>svg {
+        transform: translateX(3px);
+    }
+
+    .navbar-mobileLinks-button>.dropdown-arrow-open {
+        transform: rotate(180deg);
+    }
+
+
+    /* ---- Dropdown menük ---- */
+    .navbar-mobileLinks-dropDown-ul {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+
+        margin: 0 0 0 0.5rem;
+        padding: 0 0 0 0.75rem;
+
+        list-style: none;
+        overflow: hidden;
+
+        animation: navbar-mobile-dropDown 0.3s ease-out;
+    }
+
+    .navbar-mobileLinks-dropDown-li {
+        list-style: none;
+    }
+
+    .navbar-mobileLinks-dropDown-li>a {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+
+        gap: 0.9rem;
+
+        padding: 0.5rem;
+        border-radius: var(--radius-m);
+
+        text-decoration: none;
+        color: var(--color-text);
+
+        font-size: 1.05rem;
+        font-weight: var(--font-weight-medium);
+
+        transition: background 0.15s ease;
+    }
+
+    .navbar-mobileLinks-dropDown-li>a:hover {
+        background: var(--color-surface-secondary);
+    }
+
+    .navbar-mobileLinks-dropDown-li>a:hover .navbar-dropDown-icon {
+        background: var(--color-surface-third);
+    }
+
+    .navbar-mobileLinks-dropDown-li .navbar-dropDown-icon {
+        flex-shrink: 0;
+        box-sizing: content-box;
+
+        width: 25px;
+        height: 25px;
+        padding: 0.25rem;
+    }
+
+    /* Lenyitáskor a lista finoman kinyílik */
+    @keyframes navbar-mobile-dropDown {
+        from {
+            max-height: 0;
+            opacity: 0;
+        }
+
+        to {
+            max-height: 20rem;
+            opacity: 1;
+        }
+    }
+
+
+    /* ---- CTA gomb ---- */
+    .navbar-mobile-cta {
+        display: flex;
+        justify-content: center;
+
+        padding: 0.8rem;
+        width: 100%;
+
+        background: var(--color-primary);
+        border-radius: var(--radius-m);
+
+        box-shadow: var(--shadow-m);
+
+        text-decoration: none;
+        color: var(--color-text);
+
+        font-size: 1.2rem;
+        font-weight: var(--font-weight-medium);
+
+        transition:
+            transform 0.2s ease,
+            background 0.2s ease;
+    }
+
+    .navbar-mobile-cta:hover {
+        background: var(--color-primary-hover);
+    }
+
+    .navbar-mobile-cta:active {
+        transform: scale(0.98);
+    }
+
+
+    /* ---- Billentyűzetes használat: látható fókusz ---- */
+    .navbar-mobileMenu-button:focus-visible,
+    .navbar-mobileLinks-button:focus-visible,
+    .navbar-mobileLinks-li>a:focus-visible,
+    .navbar-mobile-cta:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+
+    .navbar-mobileLinks-dropDown-li>a:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: -2px;
+    }
+
+}
+
+
+/* Kevesebb mozgás, ha a rendszerben így van beállítva */
+@media (prefers-reduced-motion: reduce) {
+
+    .navbar *,
+    .navbar *::before,
+    .navbar *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+    }
+}

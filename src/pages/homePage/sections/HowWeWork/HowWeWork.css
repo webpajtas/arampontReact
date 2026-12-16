@@ -1,0 +1,170 @@
+.howWeWork {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    padding: var(--section-padding);
+
+    background: var(--color-background);
+
+    gap: 1.5rem;
+}
+
+
+/* ------------------- Felső szöveg rész ---------------- */
+.howWeWork-topTexts {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.howWeWork-topTexts h2 {
+    font-size: var(--sectionTitle-size);
+    text-align: center;
+}
+
+.howWeWork-topTexts p {
+    font-size: var(--sectionTitleP-size);
+    text-align: center;
+}
+
+/* ------------------- Középső main rész ---------------- */
+.howWeWork-main {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: var(--container-width);
+}
+
+.howWeWork-main::before {
+    content: "";
+
+    position: absolute;
+
+    top: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    z-index: 1;
+
+    background: var(--color-primary);
+
+    width: 6px;
+    height: 76%;
+}
+
+
+/* ----- Lépések ---- */
+.howWeWork-step {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 76px minmax(0, 1fr);
+
+    align-items: center;
+
+    min-height: 160px;
+
+    position: relative;
+
+    gap: 2.5rem;
+}
+
+
+.howWeWork-step:nth-child(odd) .howWeWork-step-content {
+    grid-column: 1;
+    grid-row: 1;
+
+    justify-self: end;
+
+    align-items: flex-end;
+    text-align: right;
+}
+
+.howWeWork-step:nth-child(even) .howWeWork-step-content {
+    grid-column: 3;
+    grid-row: 1;
+
+    justify-self: start;
+
+    align-items: flex-start;
+    text-align: left;
+}
+
+
+.howWeWork-step-content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.5rem;
+
+    max-width: 400px;
+}
+
+.howWeWork-step-content h4 {
+    font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+    font-weight: 650;
+}
+
+.howWeWork-step-content p {
+    font-size: clamp(1.05rem, 1.4vw, 1.15rem);
+    line-height: 1.7;
+    color: var(--color-text-muted);
+    font-weight: 500;
+}
+
+.howWeWork-step-number {
+    grid-column: 2;
+    grid-row: 1;
+
+    justify-self: center;
+    z-index: 1;
+
+    display: grid;
+    place-items: center;
+
+    width: 45px;
+    height: 45px;
+
+    border-radius: 50%;
+
+    background: var(--color-surface);
+    border: 2px solid var(--color-border);
+
+    font-size: clamp(1.15rem, 2vw, 1.4rem);
+}
+
+
+/* ------------------------------------ Mobil nézet ----------------------------- */
+@media (max-width: 600px) {
+
+    .howWeWork-main::before {
+        left: 27px;
+    }
+
+    .howWeWork-step {
+        grid-template-columns: 54px minmax(0, 1fr);
+        min-height: 175px;
+    }
+
+    .howWeWork-step:nth-child(odd) .howWeWork-step-content,
+    .howWeWork-step:nth-child(even) .howWeWork-step-content {
+        grid-column: 2;
+        grid-row: 1;
+
+        justify-self: stretch;
+
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .howWeWork-step-number {
+        grid-column: 1;
+        grid-row: 1;
+
+        width: 46px;
+        height: 46px;
+    }
+}
