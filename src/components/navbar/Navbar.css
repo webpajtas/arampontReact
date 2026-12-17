@@ -526,7 +526,7 @@
     }
 
     .navbar-mobileLinks-dropDown-li>a:hover .navbar-dropDown-icon {
-        background: var(--color-surface-third);
+        background: var(--color-surface);
     }
 
     .navbar-mobileLinks-dropDown-li .navbar-dropDown-icon {

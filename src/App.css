@@ -11,7 +11,7 @@
 
   /* Háttérszinek */
 
-  --color-background: #EAEAEB;
+  --color-background: #F1FDFF;
   --color-background-secondary: #E0E0E0;
   --color-surface: #FFFFFF;
   --color-surface-secondary: #F5F5F5;
@@ -78,6 +78,10 @@
   padding: 0;
 
   font-family: var(--font-family-primary);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 .section-eyeBrow {

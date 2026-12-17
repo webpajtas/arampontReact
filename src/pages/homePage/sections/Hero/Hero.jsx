@@ -1,4 +1,5 @@
-import React from 'react'
+import React, { useEffect } from 'react'
+import CountUp from 'react-countup'
 import "./Hero.css"
 import heroImg from "../../../../assets/heroImg.png"
 import { Phone } from 'lucide-react'
@@ -9,13 +10,14 @@ export default function Hero() {
             id: 1,
             icon: <Phone size={45} strokeWidth={2} color='black' />,
             title: "Eddigi munkáink",
-            description: "300+"
+            description: "300"
         },
         {
             id: 2,
             icon: <Phone size={45} strokeWidth={2} color='black' />,
             title: "Értékelésünk",
-            description: "4.9"
+            description: "4.9",
+            decimals: 1
         },
         {
             id: 3,
@@ -25,8 +27,21 @@ export default function Hero() {
         }
     ]
 
+    // ------------------------------- Animáció ---------------------------------
+    useEffect(() => {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('showHero');
+                }
+            })
+        })
+        const hiddenElements = document.querySelectorAll('.hiddenHero');
+        hiddenElements.forEach((el) => observer.observe(el));
+    }, [])
+
     return (
-        <section className='hero'>
+        <section className='hero' id='hero'>
 
             <div className='heroMainWrapper'>
 
@@ -38,8 +53,8 @@ export default function Hero() {
 
                 <div className='hero-textSide'>
 
-                    <h1>Legyen kész még <b>ma</b> a <b>weboldalad</b>!</h1>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit Sequi delectus.</p>
+                    <h1 className='hiddenHero'>Legyen kész még <b>ma</b> a <b>weboldalad</b>!</h1>
+                    <p className='hiddenHero'>Lorem ipsum dolor sit amet consectetur adipisicing elit Sequi delectus.</p>
 
                     <div className='hero-textSide-cta'>
 
@@ -70,8 +85,21 @@ export default function Hero() {
                         {l.icon}
 
                         <div>
-                            <p>{l.description}</p>
-                            <h3>{l.title}</h3>
+                            <p>
+                                <CountUp
+                                    start={0}
+                                    end={l.description}
+                                    duration={1.4}
+                                    decimals={l.decimals ?? 0}
+                                    decimal='.'
+                                    useGrouping={false}
+                                    enableScrollSpy
+                                    scrollSpyOnce
+                                />
+                            </p>
+                            <h3>
+                                {l.title}
+                            </h3>
                         </div>
 
                     </div>

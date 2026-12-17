@@ -1,0 +1,203 @@
+.offerRequest {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 1rem;
+
+    padding: var(--section-padding);
+    background: var(--color-background);
+}
+
+
+/* ------------------ Bal oldali rész -------------------- */
+.offerRequest-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.offerRequest-contacts-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.offerRequest-contacts-text h2 {
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.offerRequest-contacts-text p {
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+}
+
+
+/* ---- Contactok ---- */
+.offerRequest-contacts-cardWrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 1rem;
+}
+
+.offerRequest-contacts-card {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.offerRequest-contacts-card div>h4 {
+    font-size: clamp(1.2rem, 2vw, 1.35rem);
+}
+
+.offerRequest-contacts-card div>p {
+    font-size: clamp(0.9rem, 1.5vw, 1rem);
+    font-weight: 500;
+    color: var(--color-text-muted);
+
+    letter-spacing: 0.5px;
+}
+
+
+
+
+
+/* ------------------- Jobb oldali rész ------------------------- */
+.offerRequest-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 2rem;
+
+    padding: 2.5rem 1.5rem;
+
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-m);
+
+    background: var(--color-surface);
+
+    width: 100%;
+}
+
+.offerRequest-form-topTexts {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.offerRequest-form-topTexts h3 {
+    font-size: clamp(1.5rem, 2vw, 2.2rem);
+}
+
+.offerRequest-form-topTexts p {
+    font-size: clamp(1.05rem, 1.2vw, 1.15rem);
+    font-weight: 500;
+    color: var(--color-text-muted);
+}
+
+.offerRequest-form form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    column-gap: 1.2rem;
+    row-gap: 3rem;
+
+    width: 100%;
+}
+
+.offerRequest-form-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.offerRequest-form-item.messageBox {
+    grid-column: 1/3;
+}
+
+.offerRequest-form form button {
+    grid-column: span 2;
+
+    margin: auto auto 0 auto;
+
+    padding: 1rem 3rem;
+
+    background: var(--color-primary);
+    border: none;
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-m);
+
+    font-size: 1.15rem;
+    font-weight: var(--font-weight-m);
+
+
+    cursor: pointer;
+
+    transition: 
+        background 0.2s ease-in-out,
+        box-shadow 0.2s ease-in-out,
+        transform 0.2s ease-in-out;
+}
+
+.offerRequest-form form button:hover {
+    background: var(--color-primary-hover);
+    box-shadow: var(--shadow-l);
+    transform: translateY(-2px);
+}
+
+/* ---- Input mezők ---- */
+.offerRequest-form-item input,
+.offerRequest-form-item select {
+    width: 100%;
+    height: 40px;
+
+    background: transparent;
+    color: var(--color-text-dark);
+
+    border: none;
+    border-bottom: 2px solid var(--color-border);
+    border-radius: 0;
+
+    outline: none;
+    box-shadow: none;
+
+    font-family: inherit;
+    font-size: 1rem;
+
+    transition: border-color 0.25s ease;
+}
+
+.offerRequest-form-item input::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.8;
+}
+
+.offerRequest-form-item input:hover,
+.offerRequest-form-item select:hover {
+    border-color: var(--color-primary);
+}
+
+.offerRequest-form-item input:focus,
+.offerRequest-form-item select:focus {
+    border-color: var(--color-primary);
+}
+
+
+
+/* ---- Legördülő mezők ---- */
+
+
+
+/* ---------------------- Mobilos navbar ------------------- */
+@media (max-width: 768px) {
+    .offerRequest {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .offerRequest-form form button {
+        padding: 0.8rem 2.2rem;
+
+    }
+}

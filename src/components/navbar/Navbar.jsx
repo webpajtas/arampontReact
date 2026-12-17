@@ -1,40 +1,72 @@
 import React, { useState } from 'react'
 import Logo from "../../assets/aramPontLogo.png";
 import "./Navbar.css";
-import { ChevronDown, ChevronRight, Flame } from 'lucide-react';
+import { Cable, ChevronDown, ChevronRight, CircuitBoard, Flame, Lightbulb, Network, Plug, Zap } from 'lucide-react';
 
 export default function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
     const [selectedMobileDropdown, setSelectedMobileDropdown] = useState(null);
 
+
     const navbarLinks = [
         {
             id: 1,
-            title: "Főoldal",
-            link: "/"
+            title: "Miért minket válassz?",
+            link: "/#whyUs"
         },
         {
             id: 2,
             title: "Szolgáltatások",
-            link: "/",
+            link: "/#services",
             dropDowns: [
                 {
-                    icon: <Flame className='navbar-dropDown-icon' strokeWidth={1.25} size={25} />,
-                    title: "Asd",
-                    link: "/",
+                    id: 1,
+                    icon: <Zap className='navbar-dropDown-icon' />,
+                    title: "Elektromos hibakeresés és javítás",
+                    link: "/"
                 },
                 {
-                    icon: <Flame className='navbar-dropDown-icon' strokeWidth={1.25} size={25} />,
-                    title: "Asd2",
-                    link: "/",
+                    id: 2,
+                    icon: <Cable className='navbar-dropDown-icon' />,
+                    title: "Villamos hálózat felújítása",
+                    link: "/"
+                },
+                {
+                    id: 3,
+                    icon: <Network className='navbar-dropDown-icon' />,
+                    title: "Új elektromos hálózat kiépítése",
+                    link: "/"
+                },
+                {
+                    id: 4,
+                    icon: <CircuitBoard className='navbar-dropDown-icon' />,
+                    title: "Elosztótábla korszerűsítése",
+                    link: "/"
+                },
+                {
+                    id: 5,
+                    icon: <Plug className='navbar-dropDown-icon' />,
+                    title: "Kapcsolók és dugaljak szerelése",
+                    link: "/"
+                },
+                {
+                    id: 6,
+                    icon: <Lightbulb className='navbar-dropDown-icon' />,
+                    title: "Világítástechnika",
+                    link: "/"
                 }
             ]
         },
         {
             id: 3,
-            title: "Árak",
-            link: "/"
+            title: "Munkáink",
+            link: "/#ourWorks"
         },
+        {
+            id: 4,
+            title: "Hol dolgozunk?",
+            link: "/#whereWeWork"
+        }
     ]
 
     return (

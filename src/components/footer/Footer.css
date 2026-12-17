@@ -1,7 +1,7 @@
 .footer {
     --gap-column-links: 0.75rem;
     --gap-links: 0.5rem;
-    --footer-padding: 0.8rem 4.5rem;
+    --footer-padding: 1.5rem 4.5rem;
 
     --footer-top-titles-fontSize: 1.25rem;
     --footer-top-links-fontSize: 0.98rem;
@@ -15,7 +15,7 @@
     gap: 3rem;
 
     background: var(--color-surface);
-    border-top: 2px solid var(--color-border);
+    border-top: 1px solid var(--color-border-light);
 
     font-family: var(--font-family-primary);
 }

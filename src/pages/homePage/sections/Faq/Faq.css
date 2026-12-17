@@ -1,0 +1,204 @@
+.faq {
+    --card-padding: 0.5rem 1rem;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: var(--section-padding);
+    background: var(--color-background);
+
+    gap: 1.5rem;
+}
+
+
+/* ------------------- Szövegek ------------------ */
+.faq-topTexts {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 0.5rem;
+}
+
+.faq-topTexts h2 {
+    font-size: var(--sectionTitle-size);
+    font-weight: 650;
+
+    color: var(--color-text);
+}
+
+.faq-topTexts p {
+    font-weight: 500;
+    font-size: var(--sectionTitleP-size);
+
+    color: var(--color-text);
+}
+
+
+/* ------------------- Kártyák ------------------ */
+.faq-questions-wrapper {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: start;
+
+    max-width: var(--container-width);
+    width: 100%;
+
+    gap: 0.8rem;
+}
+
+.faq-questionCard {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+
+    background: var(--color-surface);
+    border-radius: var(--radius-m);
+    border: 1px solid transparent;
+
+    box-shadow: var(--shadow-m);
+
+    transition:
+        opacity 0.3s ease-in-out var(--faq-delay, 0ms),
+        transform 0.3s ease-in-out var(--faq-delay, 0ms),
+        border-color 0.15s ease-in-out 0s;
+}
+
+.faq-questionCard:hover {
+    border-color: var(--color-primary);
+}
+
+.faq-questionCard:hover .faq-questionCard-header {
+    color: var(--color-primary);
+}
+
+.faq-questionCard.faq-questionCard-open {
+    border-color: var(--color-primary);
+}
+
+/* ----------------- Kártya header ---------------- */
+.faq-questionCard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+    min-height: 80px;
+
+    padding: 1.2rem 1.2rem;
+
+    color: var(--color-text);
+
+    cursor: pointer;
+
+    transition: color 0.2s ease-in-out;
+}
+
+.faq-questionCard-header-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.faq-questionCard-header-icon span {
+    width: 20px;
+    height: 3px;
+
+    background: black;
+    border-radius: var(--radius-max);
+
+    transition: transform 0.4s ease-in-out;
+}
+
+
+
+/* ----- Ha nyitva/zárva van ------- */
+.faq-questionCard-header-icon.faq-questionCard-header-icon-closed span:nth-child(1) {
+    transform: translateX(24px) rotate(90deg);
+}
+
+.faq-questionCard-header-icon.faq-questionCard-header-icon-open span:nth-child(1) {
+    transform: translateX(24px) rotate(0deg);
+}
+
+/* ----------------- Kártya answear ---------------- */
+.faq-questionCard-answear {
+    display: grid;
+    grid-template-rows: 0fr;
+
+    max-width: 95%;
+
+    transition: grid-template-rows 0.3s ease-in-out;
+}
+
+.faq-questionCard-answear p {
+    overflow: hidden;
+
+    min-height: 0;
+
+    margin: 0;
+    padding: 0 1.5rem;
+
+    font-size: 0.95rem;
+    font-weight: 500;
+
+    color: var(--color-text-muted);
+
+    opacity: 0;
+    transition:
+        opacity 0.3s ease-in-out,
+        padding 0.3s ease-in-out;
+}
+
+.faq-questionCard.faq-questionCard-open .faq-questionCard-answear {
+    grid-template-rows: 1fr;
+}
+
+.faq-questionCard.faq-questionCard-open .faq-questionCard-answear p {
+    opacity: 1;
+    padding: 0 1.2rem 1.2rem;
+}
+
+
+/* --------------------------------------------------------- Animációk ------------------------------------------------- */
+.hiddenFaq {
+    opacity: 0;
+    transform: translateY(50%);
+}
+
+.showFaq {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --------------------------------------------------------- Mobilos verzió ------------------------------------------------- */
+@media (max-width: 800px) {
+
+    .faq-topTexts h2 {
+        text-align: center;
+    }
+
+    .faq-topTexts p {
+        text-align: center;
+    }
+
+    .faq-questions-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .faq-questionCard-header {
+        padding: 1rem 1.2rem;
+    }
+
+    .faq-questionCard-header h3 {
+        font-size: 1.10rem;
+    }
+
+
+
+}

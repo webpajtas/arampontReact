@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import "./Services.css";
 import { Cable, ChartNoAxesColumnIncreasing, ChevronRight, CircuitBoard, Lightbulb, Network, Plug, Zap } from 'lucide-react';
 
@@ -45,11 +45,24 @@ export default function Services() {
             title: "Világítástechnika",
             description: "Beltéri és kültéri világítás kialakítása, lámpatestek telepítése és meglévő világítási rendszerek korszerűsítése.",
             link: "/"
-        },
+        }
     ]
 
+    // ------------------------------- Animáció ---------------------------------
+    useEffect(() => {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('showService');
+                }
+            })
+        })
+        const hiddenElements = document.querySelectorAll('.hiddenService');
+        hiddenElements.forEach((el) => observer.observe(el));
+    }, [])
+
     return (
-        <section className='services'>
+        <section className='services' id='services'>
 
             <div className='services-topText'>
 
@@ -62,7 +75,7 @@ export default function Services() {
             <div className='services-wrapper'>
 
                 {services.map((s) => (
-                    <div className='services-card' key={s.id}>
+                    <div className='services-card hiddenService' style={{transitionDelay: `${s.id*150}ms`}} key={s.id}>
 
                         {s.icon}
 
@@ -73,10 +86,10 @@ export default function Services() {
 
                         </div>
 
-                            <a className='services-card-button' href={s.link}>
-                                Tovább
-                                <ChevronRight size={22} />
-                            </a>
+                        <a className='services-card-button' href={s.link}>
+                            Tovább
+                            <ChevronRight size={22} />
+                        </a>
 
                     </div>
                 ))}

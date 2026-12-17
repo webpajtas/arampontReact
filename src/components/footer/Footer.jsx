@@ -35,13 +35,14 @@ export default function Footer({ setShowCookieSettings }) {
                 {/* --- Első oszlop --- */}
                 <div className='footer-column'>
 
-                    <h2>Oldalak</h2>
+                    <h2>Szolgáltatások</h2>
                     <div className='footer-column-links'>
-                        <a href="">Aloldal egy</a>
-                        <a href="">Aloldal kettő</a>
-                        <a href="">Aloldal három</a>
-                        <a href="">Aloldal négy</a>
-                        <a href="">Aloldal öt</a>
+                        <a href="">Elektromos hibakeresés és javítás</a>
+                        <a href="">Villamos hálózat felújítása</a>
+                        <a href="">Új elektromos hálózat kiépítése</a>
+                        <a href="">Elosztótábla korszerűsítése</a>
+                        <a href="">Kapcsolók és dugaljak szerelése</a>
+                        <a href="">Világítástechnika</a>
                     </div>
 
                 </div>
@@ -50,13 +51,15 @@ export default function Footer({ setShowCookieSettings }) {
                 {/* --- Második oszlop --- */}
                 <div className='footer-column'>
 
-                    <h2>Oldalak 2</h2>
+                    <h2>Gyorslinkek</h2>
                     <div className='footer-column-links'>
-                        <a href="">Aloldal egy</a>
-                        <a href="">Aloldal kettő</a>
-                        <a href="">Aloldal három</a>
-                        <a href="">Aloldal négy</a>
-                        <a href="">Aloldal öt</a>
+                        <a href="#services">Szolgáltatások</a>
+                        <a href="#whyUs">Miért minket válassz?</a>
+                        <a href="#howWeWork">Munka folyamata</a>
+                        <a href="#ourWorks">Munkáink</a>
+                        <a href="#whereWeWork">Itt vállalunk munkát</a>
+                        <a href="#faq">Gyakran ismételt kérdések</a>
+                        <a href="#offerRequest">Ajánlatkérés</a>
                     </div>
 
                 </div>

@@ -1,14 +1,35 @@
 .ourWorks {
+    position: relative;
+
     display: flex;
     flex-direction: column;
     align-items: center;
 
     gap: 1.5rem;
 
-    background: linear-gradient(226deg,rgb(239, 240, 240) 12%, rgb(154, 152, 152) 86%);
+    background: linear-gradient(180deg,
+            #C2F6FF 0%,
+            #D6F9FF 100%);
 
     padding: var(--section-padding);
 }
+
+/* ------------------------- Felső buborék section teteje -------------------- */
+
+.ourWorks-topWave {
+    position: absolute;
+
+    top: -64px;
+    left: 0;
+
+    width: 100%;
+    height: 65px;
+
+    display: block;
+
+    pointer-events: none;
+}
+
 
 
 /* ------------------------- Felső szöveg rész -------------------- */
@@ -91,6 +112,19 @@
     transform: scale(1.02);
 }
 
+/* --------------------------------------------------------- Animációk ------------------------------------------------- */
+.hiddenWork {
+    transform: scale(0.6);
+
+    transition: transform 0.45s ease-in-out;
+}
+
+.showWork {
+    transform: scale(1);
+}
+
+
+
 /* --------------------------------------------------------- Mobilos verzió ------------------------------------------------- */
 @media (max-width: 768px) {
     .ourWorks-imgWrapper {
@@ -103,7 +137,7 @@
 
     .ourWorks-img:nth-child(1) {
         grid-column: span 2;
-        grid-row: span 2;
+        grid-row: span 1;
     }
 
     .ourWorks-img:nth-child(2) {
@@ -113,11 +147,21 @@
 
     .ourWorks-img:nth-child(3) {
         grid-column: span 1;
-        grid-row: span 3;
+        grid-row: span 2;
     }
 
     .ourWorks-img:nth-child(4) {
-        grid-column: span 1;
+        grid-column: span 2;
         grid-row: span 2;
+    }
+
+    .ourWorks-img:nth-child(5) {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+
+    .ourWorks-img:nth-child(6) {
+        grid-column: span 1;
+        grid-row: span 1;
     }
 }

@@ -1,6 +1,6 @@
 import React from 'react'
 import "./WhyUs.css";
-import { Diamond } from 'lucide-react';
+import { BadgeCheck, Diamond, DraftingCompass, Handshake, MessageSquare, ShieldCheck, SlidersHorizontal } from 'lucide-react';
 import house from "../../../../assets/whyUs1.jpeg"
 import house2 from "../../../../assets/whyUs2.jpeg"
 
@@ -8,19 +8,19 @@ export default function WhyUs() {
     const firstColumn = [
         {
             id: 1,
-            icon: <Diamond />,
+            icon: <BadgeCheck />,
             title: "Minőségi munkavégzés",
             description: "Precíz kivitelezés, odafigyelés minden részletre."
         },
         {
             id: 2,
-            icon: <Diamond />,
+            icon: <SlidersHorizontal />,
             title: "Személyre szabott megoldások",
             description: "Az Ön igényeihez és ingatlana adottságaihoz igazítva."
         },
         {
             id: 3,
-            icon: <Diamond />,
+            icon: <Handshake />,
             title: "Megbízhatóság",
             description: "Betartott határidők és átlátható együttműködés."
         }
@@ -29,26 +29,26 @@ export default function WhyUs() {
     const secondColumn = [
         {
             id: 1,
-            icon: <Diamond />,
+            icon: <DraftingCompass />,
             title: "Gondos tervezés",
             description: "Átgondolt megoldások minden munkafolyamat előtt."
         },
         {
             id: 2,
-            icon: <Diamond />,
+            icon: <ShieldCheck />,
             title: "Biztonság mindenekelőtt",
             description: "A biztonságos és szakszerű kivitelezés jegyében."
         },
         {
             id: 3,
-            icon: <Diamond />,
+            icon: <MessageSquare />,
             title: "Közvetlen kapcsolattartás",
             description: "Folyamatos tájékoztatás és személyes ügyintézés."
         }
     ]
 
     return (
-        <section className='whyUs'>
+        <section className='whyUs' id='whyUs'>
 
             <div className='whyUs-topTexts'>
 

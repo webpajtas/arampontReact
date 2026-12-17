@@ -6,6 +6,9 @@ import Services from './sections/Services/Services'
 import WhyUs from './sections/WhyUs/WhyUs'
 import HowWeWork from './sections/HowWeWork/HowWeWork'
 import OurWorks from './sections/OurWorks/OurWorks'
+import WhereWeWork from './sections/WhereWeWork/WhereWeWork'
+import Faq from './sections/Faq/Faq'
+import OfferRequests from './sections/OfferRequests/OfferRequests'
 
 export default function HomePage() {
     return (
@@ -15,16 +18,21 @@ export default function HomePage() {
 
                 <Navbar />
 
-        <Hero />
+                <Hero />
 
-        <Services />
+                <Services />
 
-        <WhyUs />
+                <WhyUs />
 
-        <HowWeWork />
+                <HowWeWork />
 
-        <OurWorks />
+                <OurWorks />
 
+                <WhereWeWork />
+
+                <Faq />
+
+                <OfferRequests />
 
                 <Footer />
 

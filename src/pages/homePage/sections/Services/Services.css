@@ -6,6 +6,7 @@
     background: var(--color-background);
 
     padding: var(--section-padding);
+    padding-top: 8rem;
     gap: 2rem;
 
 }
@@ -117,6 +118,21 @@
 .services-card-button:hover {
     gap: 0.5rem;
 }
+
+/* --------------------------------------------------------- Animációk ------------------------------------------------- */
+.hiddenService {
+    opacity: 0;
+    transform: translateX(-80%);
+
+    transition: 
+        opacity 0.3s ease-in-out,
+        transform 0.6s ease-in-out;
+}
+.showService {
+    opacity: 1;
+    transform: translateX(0);
+}
+
 
 
 /* --------------------------------------------------------- Mobilos verzió ------------------------------------------------- */

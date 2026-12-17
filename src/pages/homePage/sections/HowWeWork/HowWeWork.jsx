@@ -26,7 +26,7 @@ export default function HowWeWork() {
     ]
 
     return (
-        <section className='howWeWork'>
+        <section className='howWeWork' id='howWeWork'>
 
             <div className='howWeWork-topTexts'>
 
