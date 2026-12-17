@@ -57,7 +57,10 @@
     border-radius: var(--radius-m);
     background: var(--color-surface);
 
-    transition: box-shadow 0.3s ease;
+    transition:
+        opacity 0.3s ease-in-out var(--services-delay),
+        transform 0.6s ease-in-out var(--services-delay),
+        box-shadow 0.3s ease 0ms;
 }
 
 .services-card:hover {
@@ -123,11 +126,8 @@
 .hiddenService {
     opacity: 0;
     transform: translateX(-80%);
-
-    transition: 
-        opacity 0.3s ease-in-out,
-        transform 0.6s ease-in-out;
 }
+
 .showService {
     opacity: 1;
     transform: translateX(0);

@@ -29,28 +29,6 @@ export default function OurWorks() {
     return (
         <section className='ourWorks' id='ourWorks'>
 
-            <svg
-                className="ourWorks-topWave"
-                viewBox="0 0 1440 100"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-            >
-                <path
-                    d="
-                M0,45
-                C180,5 260,5 420,38
-                C560,68 650,75 790,42
-                C930,10 1020,8 1160,36
-                C1280,62 1360,60 1440,35
-                L1440,100
-                L0,100
-                Z
-            "
-                    fill="#C2F6FF"
-                />
-            </svg>
-
-
 
             <div className='ourWorks-topTexts'>
 

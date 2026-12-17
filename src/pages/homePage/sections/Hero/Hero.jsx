@@ -58,11 +58,11 @@ export default function Hero() {
 
                     <div className='hero-textSide-cta'>
 
-                        <a className='heroTextSide-ctaFirst' href="">
+                        <a className='heroTextSide-ctaFirst' href="#offerRequest">
                             Ingyenes ajánlatkérés
                         </a>
 
-                        <a className='heroTextSide-ctaSecond' href="">
+                        <a className='heroTextSide-ctaSecond' href="#ourWorks">
                             Referenciák
                         </a>
 

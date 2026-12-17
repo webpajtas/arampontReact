@@ -62,7 +62,7 @@ export default function OfferRequests({ addToast }) {
 
                 <div className='offerRequest-contacts-text'>
 
-                    <h2>Ajánlatkérés rész ide jön még</h2>
+                    <h2>Kérj <b>ingyenes árajánlatot</b> akár <b>2 perc</b> alatt.</h2>
                     <p>Lorem ipsum dolor sit amet consectetur adipisicing elit dolores.</p>
 
                 </div>

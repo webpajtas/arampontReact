@@ -209,9 +209,10 @@
 }
 
 .hero-infoLine-card p {
-    font-size: clamp(1.2rem, 5.5vw, 1.8rem);
+    font-size: clamp(1.2rem, 5.5vw, 2.2rem);
     font-family: var(--font-family-button);
-    font-weight: var(--font-weight-m);
+    font-weight: 1000;
+    color: var(--color-primary);
 
     margin: 0 auto auto auto;
 }

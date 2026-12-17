@@ -4,7 +4,7 @@
   --color-primary: #00B4D8;
   --color-primary-hover: #00AACC;
   --color-secondary: #1183D0;
-  --color-accent: #00ccf59c;
+  --color-accent: #0284C7;
 
   --color-button-gradient: linear-gradient(15deg, rgba(0, 198, 237, 1) 0%, rgba(43, 191, 196, 1) 81%);
   --color-button-gradient-shadow: 0 2px 6px rgba(0, 198, 237, 1);
@@ -90,6 +90,7 @@ html {
   gap: 0.6rem;
 
   color: var(--color-primary);
+  font-family: var(--font-family-primary);
 }
 
 .section-eyeBrow::before {

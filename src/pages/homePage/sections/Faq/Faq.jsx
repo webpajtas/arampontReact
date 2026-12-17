@@ -58,9 +58,44 @@ export default function Faq() {
     return (
         <section className='faq' id='faq'>
 
+            <svg
+                className="faq-topWave"
+                viewBox="0 0 1440 120"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+            >
+                {/* Fő hullám */}
+                <path
+                    className="faq-topWave-fill"
+                    d="
+                M0,72
+                C140,72 155,32 300,30
+                C430,28 450,75 610,75
+                C760,75 795,27 950,25
+                C1110,23 1195,66 1320,62
+                C1380,60 1410,45 1440,36
+                L1440,120
+                L0,120
+                Z
+            "
+                />
+
+                {/* Finom felső kontúr */}
+                <path
+                    className="faq-topWave-line"
+                    d="
+                M0,72
+                C140,72 155,32 300,30
+                C430,28 450,75 610,75
+                C760,75 795,27 950,25
+                C1110,23 1195,66 1320,62
+                C1380,60 1410,45 1440,36
+            "
+                />
+            </svg>
+
             <div className='faq-topTexts'>
 
-                <span className='section-eyeBrow'>GYAKRAN ISMÉTELT KÉRDÉSEK</span>
                 <h2>Ezek a leggyakrabban kapott kérdéseink</h2>
                 <p>Lorem ipsum dolor sit amet consectetur adipisicing elit, Et beatae.</p>
 
@@ -74,7 +109,7 @@ export default function Faq() {
                         ${openFaq === faq.id ? "faq-questionCard-open" : ""} 
                         ${showFaq ? "showFaq" : ""}`}
                         key={faq.id}
-                        style={{"--faq-delay": `${faq.id*175}ms`}}>
+                        style={{ "--faq-delay": `${faq.id * 175}ms` }}>
 
                         <div className='faq-questionCard-header' onClick={() => setOpenCard(faq.id)}>
 

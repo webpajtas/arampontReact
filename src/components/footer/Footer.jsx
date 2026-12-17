@@ -67,13 +67,13 @@ export default function Footer({ setShowCookieSettings }) {
                 {/* --- Harmadik oszlop --- */}
                 <div className='footer-column'>
 
-                    <h2>Oldalak 3</h2>
+                    <h2>Itt dolgozunk</h2>
                     <div className='footer-column-links'>
-                        <a href="">Aloldal egy</a>
-                        <a href="">Aloldal kettő</a>
-                        <a href="">Aloldal három</a>
-                        <a href="">Aloldal négy</a>
-                        <a href="">Aloldal öt</a>
+                        <a href="">Villanyszerelés Miskolc</a>
+                        <a href="">Villanyszerelés Kazincbarcika</a>
+                        <a href="">Villanyszerelés Sajószentpéter</a>
+                        <a href="">Villanyszerelés Szirmabesenyő</a>
+                        <a href="">Villanyszerelés Felsőzsolca</a>
                     </div>
 
                 </div>

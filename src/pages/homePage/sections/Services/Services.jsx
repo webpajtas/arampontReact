@@ -75,7 +75,7 @@ export default function Services() {
             <div className='services-wrapper'>
 
                 {services.map((s) => (
-                    <div className='services-card hiddenService' style={{transitionDelay: `${s.id*150}ms`}} key={s.id}>
+                    <div className='services-card hiddenService' style={{'--services-delay': `${s.id*150}ms`}} key={s.id}>
 
                         {s.icon}
 
